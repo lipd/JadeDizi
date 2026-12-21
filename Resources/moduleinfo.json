@@ -1,0 +1,36 @@
+{
+  "Name": "Jade Dizi",
+  "Version": "1.0.0",
+  "Factory Info": {
+    "Vendor": "Jade",
+    "URL": "",
+    "E-Mail": "",
+    "Flags": {
+      "Unicode": true,
+      "Classes Discardable": false,
+      "Component Non Discardable": false
+    }
+  },
+  "Classes": [
+    {
+      "CID": "EFAFFFA1BA2950ADA016043A0C4E2FFC",
+      "Category": "Audio Module Class",
+      "Name": "Jade Dizi",
+      "Vendor": "Jade",
+      "Version": "1.0.0",
+      "SDKVersion": "VST 3.8.1",
+      "Sub Categories": [
+        "Instrument",
+        "Synth"
+      ],
+      "Class Flags": 0,
+      "Cardinality": 2147483647,
+      "Snapshots": [
+        {
+          "Scale Factor": 2,
+          "Path": "Contents/Resources/Snapshots/EFAFFFA1BA2950ADA016043A0C4E2FFC_snapshot_2.0x.png"
+        }
+      ]
+    }
+  ]
+}

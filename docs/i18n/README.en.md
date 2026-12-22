@@ -20,36 +20,46 @@ Jade Dizi models a Chinese transverse bamboo flute. It synthesizes the air jet, 
 
 **Back up presets** The PKG manages the system folder `/Library/Application Support/Jade Dizi/Factory Presets/`. If you edited factory presets there, save your versions in `~/Library/Audio/Presets/Jade/Jade Dizi/` before upgrading or reinstalling. The installer can replace files with the same names.
 
-Press Space in the app to play a note. On Mac, choose Play → Output. On Windows, choose audio output and MIDI input below the keyboard. Press Ctrl+O to open MIDI, Ctrl+P to play or stop, Ctrl+R to record, Ctrl+E to save MIDI and Ctrl+S to export WAV. Save each take before quitting.
-
 ![Jade Dizi instrument panel in English](../images/Panel-en.png)
 
-## Play on a Mac
+## Start playing
 
-To build from source, install Xcode Command Line Tools and GNU Make. Run `make -j2 mac` in the project folder. Open `Build/Jade Dizi.app`. The same folder contains universal AU and VST3 bundles for Apple silicon and Intel. The build signs them locally and leaves installation to you.
+Open the **standalone app**, choose an audio output and press **Space** to hear the current technique. For legato, click **Natural**. Hold `A`, press `S` and release `A` once you hear the second note.
 
-**Language** — Click the globe near the top left of the panel. Choose a language or use the system preference. The app remembers your choice. In a plug-in it applies to the open editor. Changing language preserves the sound, MIDI settings and playback. DAW automation names stay in English.
+**Add a trill** While a note is sounding, hold ⌥ on macOS or Alt on Windows and click **Trill**. Hold the same key and click **Natural** to return to a straight tone.
 
-| Standalone shortcut | Action |
-|---|---|
-| ⌘1, ⌘2 | Preview a single C5 on the Qudi or G5 on the Bangdi |
-| Space, ⌥ Space | Preview the technique or take a breath at rest |
-| A through semicolon, Z / X | Play notes and shift octaves |
-| `/`, `,`, `.` | Open the flute list, step down or up one semitone |
-| 1 through 9 | Natural, trill, turn, breath vibrato, mordent, chop, flutter, single tongue, glide |
-| 0, −, = | Release note, double tongue, triple tongue |
-| ⌘O, ⌘P | Open your MIDI file, play or stop |
-| ⌘[, ⌘] | Jump between sections |
-| ⌘R, ⌘E, ⌘S | Start or stop recording, save MIDI, export WAV |
-| ⌘D, ⌘. | Toggle reverb or silence all notes |
+**Standalone controls**
 
-Overlap keys for legato. Hold ⌥ and click a technique to ornament a sustained note. Drag a knob vertically, hold ⇧ for fine changes or double-click to reset. Open **Details** to adjust fingers, tongue, air and microphone position.
+| Action | macOS | Windows |
+|---|---|---|
+| Choose audio output | **Play → Output** in the menu bar | **Output** below the keyboard |
+| Choose MIDI input | Menu to the left of **Open MIDI** at the bottom | Menu to the right of **Output** at the bottom |
+| Hear Qudi C5 or Bangdi G5 | ⌘1 or ⌘2 | Select a note at the bottom left, then click **Play** |
+| Open MIDI | ⌘O, then choose one channel or merge all channels | Ctrl+O merges all channels |
+| Play or stop | ⌘P | Ctrl+P |
+| Silence all notes | ⌘. | Esc |
+| Start or stop MIDI recording | ⌘R | Ctrl+R |
+| Save MIDI | ⌘E | Ctrl+E |
+| Export WAV | ⌘S | Ctrl+S |
 
-Recording or opening a MIDI file reveals the pitch timeline. Click it to start near a note onset. The section menu appears for two or more valid markers. Choose either built-in tone to hide the timeline. Save your takes with ⌘E before quitting.
+Save each take you want to keep as MIDI before quitting. A WAV alone does not let you edit the notes.
+
+**Playback** Windows always plays from the beginning. On macOS only, a pitch timeline appears when you import or record MIDI. Click it to start near a note onset. Select a built-in note to hide it. With at least two valid markers, use the section menu or ⌘[ and ⌘] to move between sections.
+
+**Plug-in** Load Jade Dizi on an instrument track in your DAW. Use the DAW for audio and MIDI routing, playback, recording and export.
+
+**Playing tips**
+
+- Click a key or a tone hole, or play with `A W S E D F T G Y H U J K O L P ;`. Use `Z` and `X` to go down or up an octave. Hold Shift for louder notes. For softer notes, hold ⌥ on macOS or Alt on Windows.
+- Click a technique or use the number row. Keys `1` through `9` select Natural, Trill, Turn, Breath vib., Mordent, Chop, Flutter, Single and Glide, in order. Use `0`, `-` and `=` for Release, Double and Triple.
+- Press `/` for the flute list. Use `,` and `.` to step down or up a semitone. On macOS, press ⌥ Space at rest to take a breath or ⌘D to toggle reverb.
+- Drag knobs vertically. Hold Shift for fine adjustments or double-click to reset. Open **Details** to adjust fingering, tongue, airflow and microphone angle.
+
+**Language** Click the globe at the top left on macOS or the language button at the top on Windows. Follow the system language or choose Simplified Chinese, English, Japanese or Korean. The app remembers your choice. In a plug-in it applies only to the open editor. Switching languages preserves your sound, MIDI settings and playback. Automation names stay in English.
 
 ## Choose a sound and flute
 
-Click the sound name for the list or use its arrows. A gold dot marks edits. Hold ⌥ when selecting a sound to keep the current flute key.
+Click the sound name at the top to open the list, or use the arrows to switch presets. Each preset loads its own flute key. To compare sounds on the same flute, hold ⌥ on macOS or Alt on Windows as you switch. A gold dot marks edits on macOS. Windows shows **Custom** when the settings no longer match a preset.
 
 | Sound | Default flute | Character |
 |---|---|---|
@@ -66,7 +76,7 @@ Click the sound name for the list or use its arrows. A gold dot marks edits. Hol
 | 11 Warm & Lyrical | C Qudi | Gentle vibrato and longer decay |
 | 12 Projecting | G Bangdi | Prominent upper frequencies and less reverb |
 
-The two standalone notes use sounds 07 and 08 with jet noise off. Restore the preview settings from the sound menu after making changes.
+The two built-in notes in the standalone app use sounds 07 and 08 with jet noise off. On macOS, choose **Restore preview settings** at the bottom of the sound menu. On Windows, select the same note again in the track menu at the bottom left.
 
 Select a flute below the bamboo graphic. The third-hole pitch ranges from C4 to C6 in semitones. Changing the flute changes the bore, fingering and membrane response while preserving concert pitch. Click **Range** to position the keyboard. A dot marks the note with all six holes closed.
 
@@ -87,9 +97,18 @@ Play notes **48–108** (C3–C8, with C4 = 60). Send a keyswitch with positive 
 
 Use one plug-in instance per melodic line. Select a sound or load a [host preset](../../Presets). Keep the original timing of keyswitches, pitch bends and CCs. The app and renderer can also read Jade Dizi settings embedded in MIDI files.
 
-## Render a test note
+## Development
 
-Run these commands with a C++17 compiler and GNU Make.
+### Build from source
+
+Run the commands from the project root.
+
+- **[macOS build guide (Chinese)](../../CONTRIBUTING.md#macos)** Install GNU Make and Xcode Command Line Tools that support both Apple silicon and Intel. Run `make -j2 mac`. The `Build/` folder contains universal builds of `Jade Dizi.app`, AUv2 and VST3. The build signs them locally with an ad hoc signature and does not install them.
+- **[Windows x64 build guide (Chinese)](../../CONTRIBUTING.md#windows-x64)** Use 64-bit Python 3.9 or later and Zig 0.14.1. Set up PowerShell as shown in the guide. Run `py -3 -B Tools/windows.py --package` to create a ZIP with the standalone app and VST3 in `Build/Packages/`.
+
+### Render a test note from the command line
+
+On macOS or Linux, use a C++17 compiler and GNU Make. Run these commands from the project root.
 
 ```sh
 make -j2 tone render
@@ -102,7 +121,7 @@ The first command makes a single-note MIDI file and a dry WAV in `Build/Tones/`.
 - `make pipes` creates 25 third-hole notes using sound 04. The filename contains the closed-hole MIDI note. For example, `pipe-69.wav` is the D Qudi. Use `--pipe D5` to choose it or `Build/jade-render --list` to see all keys.
 - Test notes mute the jet noise and keep membrane friction, buzz and inhalation. Preserve CC12 and CC115 in your DAW. Raise **Air noise** or use `--param 5=1` for full jet noise. Factory sounds retain their own settings.
 
-## More information
+### Further reading
 
 [Release notes](../../CHANGELOG.md) · [MIDI reference (Chinese)](../MIDI.md) · [C++ and acoustics (Chinese)](../Engine.md) · [Tests and compatibility (Chinese)](../../CONTRIBUTING.md) · [Linux command-line renderer](../Linux.md)
 

@@ -2,33 +2,33 @@
 
 **简体中文** · [English](docs/i18n/README.en.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md)
 
-竹影是一款单声部竹笛物理建模音源，实时模拟气流、笛膜和笛管的振动。可以选择 **25 个笛调、12 组音色和 24 种奏法**。内置试听仅含单音和奏法，不含曲目、乐谱、采样库或录音。
+竹影是一款单声部竹笛物理建模音源，提供 **25 个笛调、12 组音色和 24 种奏法**。
 
 ## 下载 1.1.0
 
-| 系统 | 下载 | 内容 |
+| 系统 | 下载 | 内容与签名 |
 |---|---|---|
-| macOS 12 及以上，Apple 芯片与 Intel | [PKG 安装版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.pkg) · [DMG 手动版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.dmg) | 独立版、AUv2、VST® 3，已签名并经 Apple 公证 |
-| Windows 10 / 11 x64 | [ZIP 便携版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-Windows-x64.zip) | 独立版、VST3，未签名 |
+| macOS 12 及以上，Apple 芯片与 Intel | [PKG（推荐）](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.pkg) · [DMG（手动）](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.dmg) | 独立版、AUv2、VST® 3，已签名并经 Apple 公证 |
+| Windows 10 / 11 x64 | [ZIP 便携版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-Windows-x64.zip) | 独立版、VST3，未签名。Windows 11 已测，Windows 10 未测 |
 
-[最新发行版](https://github.com/lipd/JadeDizi/releases/latest) · [SHA-256 校验值](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/SHA256SUMS) · [Mac 安装指南](docs/Mac.md) · [Windows 安装指南](docs/Windows.md)
+[Mac 安装与升级](docs/Mac.md) · [Windows 安装指南](docs/Windows.md) · [最新发行版](https://github.com/lipd/JadeDizi/releases/latest)
 
-**从旧版升级**　保存工程并退出宿主。1.1.0 沿用 1.0.0 的插件标识。把旧版备份到扫描目录外。系统和用户目录中，每种格式只留一份。改名无法避免冲突。升级后重新扫描，先用工程副本检查音色和自动化。
-
-- **Mac**　推荐打开 PKG，选择需要的组件并用管理员权限安装到系统目录。它可就地升级系统标准位置的旧版。若检测到当前用户目录已有插件，会停用对应选项。将该副本移出扫描路径后重开 PKG。手动安装请改用 DMG，移出旧版后复制完整的应用和插件包。插件可装到个人目录。两种方式选一种。
-- **Windows**　已在 Windows 11 x64 上测试。Windows 10 x64 是兼容目标，尚未实测。核对 ZIP 的 SHA-256，保留系统安全检查。全部解压到新目录，打开 `Jade Dizi.exe`。使用插件时，将整个 `Jade Dizi.vst3` 文件夹复制到 `C:\Program Files\Common Files\VST3`，然后重扫。虚拟音频测试无法验证实体声卡的延迟和连续性。
-
-**备份预设**　PKG 管理系统出厂预设目录 `/Library/Application Support/Jade Dizi/Factory Presets/`。如果直接修改过其中的同名预设，升级或重装前请先另存到个人预设目录 `~/Library/Audio/Presets/Jade/Jade Dizi/`，以免被覆盖。
-
-![竹影音源面板](Resources/Panel.png)
+运行前请核对 [SHA-256 校验值](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/SHA256SUMS)，保留系统安全检查。
 
 ## 开始演奏
 
-打开**独立版**，选好音频输出，按**空格**试听当前奏法。要试连奏，先点「自然」，按住 `A`，再按 `S`，等第二个音响起后松开 `A`。
+打开**独立版**，选好音频输出，按**空格**试听。退出前请把录音逐条存为 MIDI。
 
-**给长音加花**　长音持续时，按住 ⌥（macOS）或 Alt（Windows）点击「指颤」。按住同一个键点击「自然」，回到直音。
+- **连奏**　选「自然」，按住 `A` 再按 `S`。
+- **加花**　长音中按住 ⌥（macOS）或 Alt（Windows）点「指颤」。按住同一个键点「自然」可回到直音。
+- **双吐**　点顶部音色名，选「05 快速双吐」，按住一个音听连续双吐。
 
-**独立版操作**
+**插件**　在乐器轨上加载 Jade Dizi。音频和 MIDI 设置、播放、录制、导出都在宿主中完成。
+
+![竹影音源面板](Resources/Panel.png)
+
+<details>
+<summary>独立版操作与快捷键（macOS / Windows）</summary>
 
 | 操作 | macOS | Windows |
 |---|---|---|
@@ -42,24 +42,21 @@
 | 保存 MIDI | ⌘E | Ctrl+E |
 | 导出 WAV | ⌘S | Ctrl+S |
 
-退出前请把要保留的录音逐条存为 MIDI。只导出 WAV 无法继续编辑音符。
-
-**回放**　Windows 只能从头播放。macOS 支持从音高时间轴和段落标记跳转。导入或录制 MIDI 后，点击时间轴可从附近的音头播放。选回内置单音即可收起时间轴。文件有两个或更多有效段落标记时，可用段落菜单或 ⌘[、⌘] 前后跳转。
-
-**插件**　在宿主的乐器轨上加载 Jade Dizi。音频和 MIDI 设置、播放、录制和导出都在宿主中完成。
-
-**演奏技巧**
+**回放**　Windows 只能从头播放。macOS 导入或录制 MIDI 后，点音高时间轴可从附近的音头播放，选回内置单音即可收起。至少有两个有效段落标记时，可用段落菜单或 ⌘[、⌘] 跳转。
 
 - 点击琴键或笛身上的指孔，也可以用电脑键盘 `A W S E D F T G Y H U J K O L P ;` 演奏。按 `Z` 降低一个八度，按 `X` 升高一个八度。按住 Shift 强奏，按住 ⌥（macOS）或 Alt（Windows）弱奏。
 - 点击奏法按钮切换奏法。键盘数字行 `1` 到 `9` 依次选择自然、指颤、叠音、气震、打音、剁音、花舌、单吐、连滑。`0`、`-`、`=` 分别选择赠音、双吐、三吐。
 - 按 `/` 打开笛调菜单，按 `,` 降低半音，按 `.` 升高半音。在 macOS 上，休止时按 ⌥ 空格可吸气，按 ⌘D 可开关混响。
 - 上下拖动旋钮调节，按住 Shift 微调，双击复位。点「演奏细节」调整指法、舌头、气流和拾音角度。
 
-**界面语言**　macOS 点面板左上角的地球图标，Windows 点顶部的语言按钮。可跟随系统，或选择简体中文、英语、日语、韩语。独立版会记住选择，插件只对当前编辑器生效。切换语言会保留音色、MIDI 设置和播放状态。宿主自动化参数名保持英文。
+**语言**　macOS 点左上角的地球图标，Windows 点顶部的语言按钮。可跟随系统或选择简体中文、英语、日语、韩语。独立版记住选择，插件仅在当前编辑器生效。宿主自动化参数名保持英文。
 
-## 选择音色和笛调
+</details>
 
-点顶部的音色名称打开列表，或用两侧箭头切换预设。切换时会载入预设的笛调。想用同一支笛子比较音色，切换时请按住 ⌥（macOS）或 Alt（Windows）。修改预设后，macOS 用金色圆点标记改动，Windows 在参数不再匹配预设时显示「自定义音色」。
+<details>
+<summary>12 组音色与笛调选择</summary>
+
+点顶部音色名或两侧箭头切换预设。要保留笛调，切换时按住 ⌥（macOS）或 Alt（Windows）。修改后，macOS 显示金色圆点，Windows 在没有匹配的预设时显示「自定义音色」。
 
 | 音色 | 默认笛调 | 听感 |
 |---|---|---|
@@ -80,7 +77,10 @@
 
 点击笛身下方的调名，按第三孔音从 C4 到 C6 逐半音选笛。换笛会改变笛管响应、指法和膜鸣。相同的 MIDI 音符仍按原来的音高发声。点击「参考音域」将键盘定位到当前笛子的音区。琴键上的圆点标记筒音。
 
-## MIDI 奏法
+</details>
+
+<details>
+<summary>24 种 MIDI 奏法与控制器</summary>
 
 实音范围为 **MIDI 48 至 108**（C3 至 C8，C4 = 60）。先发送力度大于 0 的奏法键，再发送实音。奏法键本身无声，松开后选择仍然生效。发送 24 恢复自然吹奏。要在一个长音中间加入指颤，发送 `CC28 = 28`，再发送 `CC28 = 0` 恢复直音。
 
@@ -95,18 +95,16 @@
 | 30 | 倚音 | 38 | 下历 | 46 | 宽颤 |
 | 31 | 上滑 | 39 | 赠音 | 47 | 回滑 |
 
-命令行与独立版能读取文件内的音色设置。使用插件时，请在宿主内选择音色或加载 [预设](Presets)，保留奏法键、弯音和控制器的时间。每个独立的旋律声部使用一个实例。音乐厅和小厅是离线导出选项。
+每个旋律声部用一个插件实例。在宿主中选音色或加载[预设](Presets)，保留奏法键、弯音与控制器的时序。独立版和命令行可读取 MIDI 内的音色设置。详见 [MIDI 控制器表](docs/MIDI.md)。
+
+</details>
 
 ## 开发
 
-### 从源码构建
+[macOS 源码构建](CONTRIBUTING.md#macos) · [Windows x64 源码构建](CONTRIBUTING.md#windows-x64) · [Linux 渲染器](docs/Linux.md) · [C++ 与声学模型](docs/Engine.md) · [测试与兼容性](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
 
-在项目根目录运行命令。
-
-- **[macOS 构建指南](CONTRIBUTING.md#macos)**　使用支持 Apple 芯片和 Intel 的 Xcode 命令行工具和 GNU Make，运行 `make -j2 mac`。`Build/` 中会生成双架构的 `Jade Dizi.app`、AUv2 和 VST3。构建仅作本地临时签名，不自动安装。
-- **[Windows x64 构建指南](CONTRIBUTING.md#windows-x64)**　使用 64 位 Python 3.9 或更新版本和 Zig 0.14.1。按指南配置 PowerShell 环境，运行 `py -3 -B Tools/windows.py --package`，在 `Build/Packages/` 中获取独立版和 VST3 的 ZIP 包。
-
-### 在命令行渲染单音
+<details>
+<summary>在命令行渲染单音（macOS / Linux）</summary>
 
 在 macOS 或 Linux 上，安装支持 C++17 的编译器和 GNU Make。在项目根目录运行以下命令。
 
@@ -115,24 +113,16 @@ make -j2 tone render
 Build/jade-render Build/Tones/tone-00.mid Build/tone-hall.wav --stage hall
 ```
 
-`make tone` 在 `Build/Tones/` 生成一个单音的 MIDI 和干声 WAV。第二条命令把同一个音渲染到音乐厅，输出 `Build/tone-hall.wav`。两份音频均为 48 kHz、24 位立体声。
+第一条命令在 `Build/Tones/` 生成单音 MIDI 和干声 WAV。第二条把同一音符渲染到音乐厅。两份 WAV 都是 48 kHz、24 位立体声。
 
-`make tones` 为 24 种奏法分别生成测试文件。编号 `00` 至 `23` 对应 [MIDI 奏法键](docs/MIDI.md) 24 至 47。连滑使用两个重叠的音测试过渡，其他奏法每份只触发一个主音。
+- `make tones` 生成 24 组奏法测试，编号 00–23 对应 MIDI 奏法键 24–47。
+- `make pipes` 用音色 04 生成 25 支笛子的第三孔音。`--pipe D5` 选择 D 调曲笛，`Build/jade-render --list` 列出所有笛调。
+- 单音测试默认关闭风门气声。用 `--param 5=1` 恢复完整气声。在宿主中保留 CC12 和 CC115。
 
-单独运行 `make pipes` 可以生成 25 份独立单音，全部用「04 干声」演奏各自的第三孔音。文件名中的数字是筒音的 MIDI 编号。例如 `pipe-69.wav` 对应 D 调曲笛。命令行渲染自己的 MIDI 时可用 `--pipe D5` 指定同一笛调。运行 `Build/jade-render --list` 查看全部调名。
-
-单音和奏法测试默认关闭风门气声，保留笛膜的摩擦声、膜鸣和换气。在独立版调高「气声」可听到吹孔气流声。命令行可加 `--param 5=1` 恢复完整气声。使用宿主时，请保留 [CC12 和 CC115](docs/MIDI.md)。出厂音色保持原设置。
-
-### 相关文档
-
-- [版本记录](CHANGELOG.md)
-- [MIDI 音域、奏法与控制器](docs/MIDI.md)
-- [C++ 接入和声学模型](docs/Engine.md)
-- [测试与兼容性](CONTRIBUTING.md)
-- [Linux 命令行渲染器](docs/Linux.md)
+</details>
 
 ## 许可
 
-自有代码、预设、测试和文档采用 [MIT](LICENSE) 许可。再分发时，请在所有副本或软件的重要部分中保留版权声明和许可声明。VST3 接口与运行库的许可见[第三方声明](THIRD_PARTY_NOTICES.md)。导入的 MIDI 及其音乐作品由各自的权利人决定使用条件。
+自有代码、预设、测试和文档采用 [MIT](LICENSE) 许可。再分发时请保留版权和许可声明。VST3 接口和运行库见[第三方声明](THIRD_PARTY_NOTICES.md)。导入的 MIDI 及乐曲由各自的权利人决定使用条件。
 
 VST 是 Steinberg Media Technologies GmbH 的注册商标。

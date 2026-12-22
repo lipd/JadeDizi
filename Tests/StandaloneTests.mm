@@ -137,6 +137,17 @@ using namespace jade::studio;
     std::cout << "Default output initialized (muted): " << s << " @ " << _live->rate << " Hz\n";
     if (s)
         return 2;
+    [self menuNeedsUpdate:_outputs];
+    if (!_outputs.numberOfItems || _outputs.itemArray.firstObject.tag != kAudioObjectUnknown)
+        return 61;
+    AudioObjectPropertyAddress prop{kAudioHardwarePropertyDefaultOutputDevice, kAudioObjectPropertyScopeGlobal,
+                                    kAudioObjectPropertyElementMain};
+    AudioDeviceID current = 0;
+    UInt32 bytes = sizeof(current);
+    if (AudioObjectGetPropertyData(kAudioObjectSystemObject, &prop, 0, nullptr, &bytes, &current) ||
+        !current || ![_outputs itemWithTag:current] || _live->open(true, current) || _live->open(true))
+        return 62;
+    std::cout << "PASS  enumerate output devices, open current endpoint via HAL and return to default (muted)\n";
     float l[256]{}, r[256]{};
     _ready = YES;
     [self updateUI];

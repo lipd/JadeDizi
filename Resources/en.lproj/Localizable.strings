@@ -292,3 +292,11 @@
 "没有可用的 MIDI 事件。" = "No usable MIDI events.";
 "MIDI 事件的时间无效或没有按时间排序。" = "MIDI event times are invalid or out of order.";
 "MIDI 事件数据无效。" = "Invalid MIDI event data.";
+
+/* Device selection and Windows studio */
+"device.default" = "System default";
+"win.unsaved" = "Some takes have no saved MIDI file. Discard them and quit?";
+"win.off" = "Offline";
+"win.input" = "MIDI input";
+"win.saved" = "Export complete";
+"win.preview" = "Preview";

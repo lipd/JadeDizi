@@ -1,5 +1,6 @@
 #include "Sequence.h"
 #include "FileIO.h"
+#include <filesystem>
 #include "MidiState.h"
 
 #include <algorithm>
@@ -286,7 +287,7 @@ bool loadMidi(const std::string& path, Sequence& seq, std::string& error, int ch
     return attempt(error, [&] {
         if (channel < 0 || channel > 16)
             throw Error("MIDI 通道必须为 0 至 16。");
-        std::ifstream input(path, std::ios::binary | std::ios::ate);
+        std::ifstream input(std::filesystem::u8path(path), std::ios::binary | std::ios::ate);
         if (!input)
             throw Error("无法打开 MIDI 文件。");
         const std::streamoff size = input.tellg();

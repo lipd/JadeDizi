@@ -66,13 +66,22 @@ class LanguageTests(unittest.TestCase):
             self.assertTrue(literals)
             self.assertFalse(set(literals) - keys, (src, set(literals) - keys))
 
+    def test_windows_controls(self):
+        for name in ("Surface.h", "Studio.cpp"):
+            source = (ROOT / "Source" / "Windows" / name).read_text(encoding="utf-8")
+            literals = re.findall(r'\b(?:tr|message)\("([\w.-]+)"\)', source)
+            literals += re.findall(r'"((?:win|device|io|transport|tone)\.[a-zA-Z]+)"', source)
+            self.assertTrue(literals)
+            for key in literals:
+                self.assertIn(key, self.tables["en"], name)
+
     def test_readme_tables(self):
         pages = ("README.md", "docs/i18n/README.en.md", "docs/i18n/README.ja.md", "docs/i18n/README.ko.md")
         self.assertEqual([p.name for p in ROOT.glob("README*.md")], ["README.md"])
         for code, page in zip(LANGUAGES, pages):
             content = (ROOT / page).read_text(encoding="utf-8")
             for link in set(pages) - {page}:
-                relative = os.path.relpath(ROOT / link, (ROOT / page).parent)
+                relative = os.path.relpath(ROOT / link, (ROOT / page).parent).replace(os.sep, "/")
                 self.assertIn(f"]({relative})", content, page)
             for i in range(1, 13):
                 self.assertIn(f"| {i:02d} {self.tables[code][f'preset.{i}']} |", content, page)

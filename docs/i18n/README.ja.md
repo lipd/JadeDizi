@@ -4,21 +4,26 @@
 
 中国の横笛「笛子」を演奏できる単音の物理モデル音源です。吹き口の気流、笛膜、管内の振動をリアルタイムで合成します。**25種類の調子、12音色、24奏法**を選べます。
 
-macOS では単体アプリ、AUv2、VST® 3 を利用できます。C++17 の音源とオフラインのステレオレンダラーは Linux でもビルドできます。試奏用に単音と奏法テストを用意しています。楽曲、楽譜、録音、サンプルライブラリは同梱していません。
+## 1.1.0 のダウンロード
+
+- **macOS 12 以降（Apple シリコン・Intel）**  [PKG](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.pkg) で必要な項目を選び、管理者権限でインストールします。手動の場合は [DMG](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.dmg) を使います。どちらも署名・Apple 公証済みで、単体アプリ、AUv2、VST® 3 を収録しています。[Mac の手順](../Mac.md)
+- **Windows 10 / 11 x64**  [未署名の ZIP](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-Windows-x64.zip) を新しいフォルダーにすべて展開し、`Jade Dizi.exe` を開きます。Windows 11 x64 でテストしました。Windows 10 x64 は動作対象ですが未検証です。VST3 はフォルダーごとコピーします。仮想オーディオのテストでは実機での遅延や音切れを確認できません。[Windows の手順](../Windows.md)
+
+[最新リリース](https://github.com/lipd/JadeDizi/releases/latest) · [SHA-256](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/SHA256SUMS)
+
+PKG はシステムの `Factory Presets` を管理します。同名ファイルが置き換わる場合があります。編集したプリセットは更新前に個人用フォルダーにコピーしてください。
+
+1.0.0 とプラグイン ID は共通です。作業を保存し、ホストを終了します。旧版を検索対象外にバックアップし、各形式を 1 つだけ残します。再スキャン後にプロジェクトのコピーで動作を確認します。単体アプリではスペースキーで試奏できます。
 
 ![竹影の日本語パネル](../images/Panel-ja.png)
 
 ## Mac で演奏する
 
-[macOS 版をダウンロード](https://github.com/lipd/JadeDizi/releases/latest) · [インストールと使い方](../Mac.md)
-
-ZIP を展開し、`Jade Dizi.app` を開いてスペースキーを押すと試奏できます。AU と VST3 プラグインも同梱しています。アドホック署名のみで、Apple の公証は受けていません。
-
 ### ソースからビルドする
 
 macOS 12 以降、Xcode Command Line Tools、GNU Make が必要です。プロジェクトのフォルダで `make -j2 mac` を実行し、`Build/Jade Dizi.app` を開きます。同じフォルダに Apple シリコンと Intel に対応したユニバーサル版の AU と VST3 ができます。ビルド時にローカルで署名します。プラグインは自動でインストールされません。
 
-**表示言語**　パネル左上の地球儀をクリックします。言語を選ぶか、システム設定に従います。単体アプリは選択を記憶します。プラグインでは開いている画面に適用します。言語を切り替えても音色、MIDI 設定、再生状態は変わりません。DAW のオートメーション名は英語です。
+**表示言語**  パネル左上の地球儀をクリックします。言語を選ぶか、システム設定に従います。単体アプリは選択を記憶します。プラグインでは開いている画面に適用します。言語を切り替えても音色、MIDI 設定、再生状態は変わりません。DAW のオートメーション名は英語です。
 
 | 単体アプリのキー | 操作 |
 |---|---|
@@ -94,7 +99,7 @@ Build/jade-render Build/Tones/tone-00.mid Build/tone-hall.wav --stage hall
 
 ## 関連資料
 
-[変更履歴](../../CHANGELOG.md) · [MIDI 一覧（中国語）](../MIDI.md) · [C++ と音響モデル（中国語）](../Engine.md) · [テストと互換性（中国語）](../../CONTRIBUTING.md)
+[変更履歴](../../CHANGELOG.md) · [MIDI 一覧（中国語）](../MIDI.md) · [C++ と音響モデル（中国語）](../Engine.md) · [テストと互換性（中国語）](../../CONTRIBUTING.md) · [Linux レンダラー](../Linux.md)
 
 ## ライセンス
 

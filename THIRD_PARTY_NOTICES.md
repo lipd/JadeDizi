@@ -15,3 +15,16 @@ Copyright (c) 2026 Steinberg Media Technologies GmbH. Distributed under the
 The VST3 bundle includes a copy as `VST3-MIT.txt`.
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.
+
+## Cross-compiled binaries
+
+The Windows and static Linux build scripts use [Zig 0.14.1](https://ziglang.org/download/)
+and the runtime sources from its [versioned library tree](https://github.com/ziglang/zig/tree/0.14.1/lib).
+The compiler is a build tool. Binary archives include the following notices for the runtimes.
+
+- `Zig.txt` contains the MIT license from the Zig distribution.
+- `libcxx.txt`, `libcxxabi.txt` and `libunwind.txt` preserve the LLVM project license files, including the Apache License 2.0 with LLVM exceptions and the upstream notices.
+- Windows includes `MinGW.txt` from `lib/libc/mingw/COPYING` (ZPL 2.1 and stated exceptions) and `MinGW-notices.txt` with separate runtime copyright and permission notices, including winpthreads and gdtoa. The plug-in also carries these files in `Contents/Resources`.
+- Linux includes `musl.txt` from `lib/libc/musl/COPYRIGHT` with the musl license and additional notices.
+
+Windows uses Win32, GDI+, WinMM and fonts supplied by the operating system. The icon is generated from Jade Dizi's own `Tools/icon.mm`. No font files, external UI framework or test environment are included. Keep all applicable notices when redistributing the binaries.

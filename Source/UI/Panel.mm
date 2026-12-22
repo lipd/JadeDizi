@@ -46,16 +46,6 @@ NSAttributedString* menuRow(NSString* first, NSString* second, CGFloat tab, NSSt
                    range:NSMakeRange(title.length - second.length, second.length)];
     return result;
 }
-double coverage(double k, int base) {
-    if (k < 0)
-        return -1;
-    double sem = std::fmod(k - base + 120., 12.);
-    constexpr double keys[] = {0., 2., 4., 5., 7., 9., 11.};
-    for (int i = 0; i < 6; ++i)
-        if (sem < keys[i + 1])
-            return 6. - i - (sem - keys[i]) / (keys[i + 1] - keys[i]);
-    return 0.;
-}
 NSString* knobText(const PanelStrings& tr, int i, double x, int art, int base) {
     if (i == Tune)
         return [NSString stringWithFormat:@"%+.0f ct", x * 100 - 50];

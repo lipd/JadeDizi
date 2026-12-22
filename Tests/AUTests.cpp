@@ -329,7 +329,7 @@ int main(int argc, const char** argv) {
     auto fn = reinterpret_cast<AudioComponentFactoryFunction>(dlsym(lib, "JadeDiziFactory"));
     CHECK(fn);
     AudioComponentDescription desc{'aumu', 'JdR2', 'Jade', kAudioComponentFlag_SandboxSafe, 0};
-    auto component = AudioComponentRegister(&desc, CFSTR("Jade: Jade Dizi"), 65536, fn);
+    auto component = AudioComponentRegister(&desc, CFSTR("Jade: Jade Dizi"), 65792, fn);
     CHECK(component);
     AudioUnit au = nullptr;
     OK(AudioComponentInstanceNew(component, &au));

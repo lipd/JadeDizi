@@ -292,3 +292,11 @@
 "没有可用的 MIDI 事件。" = "사용 가능한 MIDI 이벤트가 없습니다.";
 "MIDI 事件的时间无效或没有按时间排序。" = "MIDI 이벤트 시간이 잘못되었거나 시간순이 아닙니다.";
 "MIDI 事件数据无效。" = "MIDI 이벤트 데이터가 올바르지 않습니다.";
+
+/* Device selection and Windows studio */
+"device.default" = "시스템 기본값";
+"win.unsaved" = "MIDI로 저장하지 않은 녹음이 있습니다. 버리고 종료할까요?";
+"win.off" = "연결 안 됨";
+"win.input" = "MIDI 입력";
+"win.saved" = "내보내기 완료";
+"win.preview" = "미리 듣기";

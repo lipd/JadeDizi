@@ -21,6 +21,8 @@ struct Piece {
 @interface JadeApp : NSObject <NSApplicationDelegate, NSWindowDelegate, NSMenuDelegate> {
     std::shared_ptr<jade::Live> _live;
     NSWindow* _window;
+    NSMenu* _outputs;
+    AudioDeviceID _device;
     JadeDiziPanel* _panel;
     JadeActionButton *_play, *_rec, *_export, *_open;
     NSPopUpButton *_songs, *_source, *_section;

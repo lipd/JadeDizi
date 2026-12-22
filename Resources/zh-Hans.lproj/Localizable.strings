@@ -292,3 +292,11 @@
 "没有可用的 MIDI 事件。" = "没有可用的 MIDI 事件。";
 "MIDI 事件的时间无效或没有按时间排序。" = "MIDI 事件的时间无效或没有按时间排序。";
 "MIDI 事件数据无效。" = "MIDI 事件数据无效。";
+
+/* Device selection and Windows studio */
+"device.default" = "系统默认";
+"win.unsaved" = "还有未导出为 MIDI 的录音。放弃这些录音并退出？";
+"win.off" = "未连接";
+"win.input" = "MIDI 输入";
+"win.saved" = "导出完成";
+"win.preview" = "试听奏法";

@@ -4,21 +4,26 @@
 
 중국의 가로 대나무 피리인 디즈를 물리 모델로 구현한 단음 악기입니다. 입김, 막의 떨림, 관 안의 진동을 실시간으로 합성합니다. **25가지 조성, 12가지 음색, 24가지 주법**을 선택할 수 있습니다.
 
-macOS에서는 독립 실행 앱, AUv2, VST® 3를 사용할 수 있습니다. C++17 엔진과 오프라인 스테레오 렌더러는 Linux에서도 빌드할 수 있습니다. 미리 듣기는 단음과 주법 테스트만 제공합니다. 곡, 악보, 녹음, 샘플 라이브러리는 포함하지 않습니다.
+## 1.1.0 다운로드
+
+- **macOS 12 이상(Apple Silicon 및 Intel)**  [PKG](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.pkg)에서 원하는 항목을 선택하고 관리자 권한으로 설치하세요. 수동 설치에는 [DMG](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.dmg)를 사용하세요. 두 파일 모두 서명과 Apple 공증을 받았으며 독립 실행 앱, AUv2, VST® 3를 포함합니다. [Mac 설치 안내](../Mac.md)
+- **Windows 10 / 11 x64**  [서명되지 않은 ZIP](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-Windows-x64.zip)의 압축을 새 폴더에 모두 풀고 `Jade Dizi.exe`를 여세요. Windows 11 x64에서 테스트했습니다. Windows 10 x64는 호환 대상이지만 아직 테스트하지 않았습니다. VST3는 폴더 전체를 복사하세요. 가상 오디오 테스트로 실제 장치의 지연 시간이나 끊김을 확인할 수 없습니다. [Windows 설치 안내](../Windows.md)
+
+[최신 릴리스](https://github.com/lipd/JadeDizi/releases/latest) · [SHA-256](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/SHA256SUMS)
+
+PKG는 시스템의 `Factory Presets` 폴더를 관리합니다. 이름이 같은 파일은 교체될 수 있으므로 수정한 프리셋은 업데이트 전에 개인 폴더에 복사하세요.
+
+1.0.0과 플러그인 ID가 같습니다. 작업을 저장하고 호스트를 종료하세요. 이전 버전을 검색 경로 밖에 백업하고 형식마다 하나만 남기세요. 다시 검색한 뒤 프로젝트 복사본에서 확인하세요. 독립 실행 앱에서는 스페이스바로 소리를 들어 보세요.
 
 ![Jade Dizi 한국어 화면](../images/Panel-ko.png)
 
 ## Mac에서 연주하기
 
-[macOS용 다운로드](https://github.com/lipd/JadeDizi/releases/latest) · [설치와 시작 안내](../Mac.md)
-
-ZIP 압축을 풀고 `Jade Dizi.app`을 연 다음 스페이스 키를 눌러 소리를 들어 보세요. AU와 VST3 플러그인도 들어 있습니다. 이 빌드는 임시 서명만 적용했으며 Apple 공증을 받지 않았습니다.
-
 ### 소스에서 빌드하기
 
 macOS 12 이상과 Xcode 명령줄 도구, GNU Make가 필요합니다. 프로젝트 폴더에서 `make -j2 mac`을 실행한 후 `Build/Jade Dizi.app`을 여세요. 같은 폴더에 Apple Silicon과 Intel을 모두 지원하는 AU와 VST3가 생성됩니다. 빌드 시 로컬 서명을 적용합니다. 플러그인은 자동으로 설치되지 않습니다.
 
-**표시 언어**　패널 왼쪽 위의 지구본을 클릭하고 언어를 선택하거나 시스템 언어를 사용하세요. 독립 실행 앱은 선택을 기억합니다. 플러그인에서는 열려 있는 편집기에 적용됩니다. 언어를 바꿔도 음색과 MIDI 설정, 재생 상태는 유지됩니다. DAW의 자동화 매개변수 이름은 영어로 표시됩니다.
+**표시 언어**  패널 왼쪽 위의 지구본을 클릭하고 언어를 선택하거나 시스템 언어를 사용하세요. 독립 실행 앱은 선택을 기억합니다. 플러그인에서는 열려 있는 편집기에 적용됩니다. 언어를 바꿔도 음색과 MIDI 설정, 재생 상태는 유지됩니다. DAW의 자동화 매개변수 이름은 영어로 표시됩니다.
 
 | 독립 실행 앱 단축키 | 기능 |
 |---|---|
@@ -94,7 +99,7 @@ Build/jade-render Build/Tones/tone-00.mid Build/tone-hall.wav --stage hall
 
 ## 관련 문서
 
-[변경 내역](../../CHANGELOG.md) · [MIDI 참조표(중국어)](../MIDI.md) · [C++ 및 음향 모델(중국어)](../Engine.md) · [테스트 및 호환성(중국어)](../../CONTRIBUTING.md)
+[변경 내역](../../CHANGELOG.md) · [MIDI 참조표(중국어)](../MIDI.md) · [C++ 및 음향 모델(중국어)](../Engine.md) · [테스트 및 호환성(중국어)](../../CONTRIBUTING.md) · [Linux 렌더러](../Linux.md)
 
 ## 라이선스
 

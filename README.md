@@ -2,23 +2,31 @@
 
 **简体中文** · [English](docs/i18n/README.en.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md)
 
-竹影是一款单声部竹笛物理建模音源，实时模拟气流、笛膜和笛管的振动。可以选择 **25 个笛调、12 组音色和 24 种奏法**。
+竹影是一款单声部竹笛物理建模音源，实时模拟气流、笛膜和笛管的振动。可以选择 **25 个笛调、12 组音色和 24 种奏法**。内置试听仅含单音和奏法，不含曲目、乐谱、采样库或录音。
 
-macOS 上可用独立版、AUv2 和 VST® 3 插件。C++17 引擎和离线立体声渲染器也可以在 Linux 上编译。
+## 下载 1.1.0
 
-音源不含曲目、乐谱、采样库或录音。独立版支持电脑键盘和 MIDI 控制器，也可以按 ⌘O 打开自己的 MIDI。内置试听只有曲笛、梆笛的单音和当前奏法。
+| 系统 | 下载 | 内容 |
+|---|---|---|
+| macOS 12 及以上，Apple 芯片与 Intel | [PKG 安装版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.pkg) · [DMG 手动版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.dmg) | 独立版、AUv2、VST® 3，已签名并经 Apple 公证 |
+| Windows 10 / 11 x64 | [ZIP 便携版](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-Windows-x64.zip) | 独立版、VST3，未签名 |
+
+[最新发行版](https://github.com/lipd/JadeDizi/releases/latest) · [SHA-256 校验值](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/SHA256SUMS) · [Mac 安装指南](docs/Mac.md) · [Windows 安装指南](docs/Windows.md)
+
+**从旧版升级**　保存工程并退出宿主。1.1.0 沿用 1.0.0 的插件标识。把旧版备份到扫描目录外。系统和用户目录中，每种格式只留一份。改名无法避免冲突。升级后重新扫描，先用工程副本检查音色和自动化。
+
+- **Mac**　推荐打开 PKG，选择需要的组件并用管理员权限安装到系统目录。它可就地升级系统标准位置的旧版。若检测到当前用户目录已有插件，会停用对应选项。将该副本移出扫描路径后重开 PKG。手动安装请改用 DMG，移出旧版后复制完整的应用和插件包。插件可装到个人目录。两种方式选一种。
+- **Windows**　已在 Windows 11 x64 上测试。Windows 10 x64 是兼容目标，尚未实测。核对 ZIP 的 SHA-256，保留系统安全检查。全部解压到新目录，打开 `Jade Dizi.exe`。使用插件时，将整个 `Jade Dizi.vst3` 文件夹复制到 `C:\Program Files\Common Files\VST3`，然后重扫。虚拟音频测试无法验证实体声卡的延迟和连续性。
+
+**备份预设**　PKG 管理系统出厂预设目录 `/Library/Application Support/Jade Dizi/Factory Presets/`。如果直接修改过其中的同名预设，升级或重装前请先另存到个人预设目录 `~/Library/Audio/Presets/Jade/Jade Dizi/`，以免被覆盖。
+
+打开独立版，按空格试听。Mac 在「演奏 → 输出」选择设备。Windows 在键盘下方选择输出和 MIDI 输入，用 Ctrl+O 打开 MIDI、Ctrl+P 播放或停止、Ctrl+R 录制、Ctrl+E 保存 MIDI、Ctrl+S 导出 WAV。退出前请保存录音。
 
 ![竹影音源面板](Resources/Panel.png)
 
 ## 在 Mac 上演奏
 
-[下载 macOS 版](https://github.com/lipd/JadeDizi/releases/latest) · [安装与快速上手](docs/Mac.md)
-
-下载 ZIP，解压后打开 `Jade Dizi.app`，按空格试听。压缩包还包含 AU 和 VST3 插件。软件采用本地临时签名，未经 Apple 公证。
-
-### 从源码构建
-
-需要 macOS 12 或更高版本，以及支持两种架构的 Xcode 命令行工具。执行 `make -j2 mac`。在 `Build` 目录打开 `Jade Dizi.app`。同一目录还会生成通用架构的 AU 和 VST3 插件。构建使用本地临时签名，不执行安装。
+从源码构建时，需要支持两种架构的 Xcode 命令行工具。执行 `make -j2 mac`。在 `Build` 目录打开 `Jade Dizi.app`。同一目录还会生成通用架构的 AU 和 VST3 插件。构建使用本地临时签名，不执行安装。
 
 **界面语言**　点击面板左上角的地球图标，选择简体中文、英语、日语、韩语，或跟随系统。独立版会记住选择。插件只在当前打开的编辑器里生效。切换语言会保留音色、MIDI 设置和播放状态。宿主自动化参数名保持英文。
 
@@ -102,9 +110,10 @@ Build/jade-render Build/Tones/tone-00.mid Build/tone-hall.wav --stage hall
 - [MIDI 音域、奏法与控制器](docs/MIDI.md)
 - [C++ 接入和声学模型](docs/Engine.md)
 - [测试与兼容性](CONTRIBUTING.md)
+- [Linux 命令行渲染器](docs/Linux.md)
 
 ## 许可
 
-自有代码、预设、测试和文档采用 [MIT](LICENSE) 许可。再分发时，请在所有副本或软件的重要部分中保留版权声明和许可声明。VST3 接口代码的版本及许可见[第三方声明](THIRD_PARTY_NOTICES.md)。导入的 MIDI 及其音乐作品由各自的权利人决定使用条件。
+自有代码、预设、测试和文档采用 [MIT](LICENSE) 许可。再分发时，请在所有副本或软件的重要部分中保留版权声明和许可声明。VST3 接口与运行库的许可见[第三方声明](THIRD_PARTY_NOTICES.md)。导入的 MIDI 及其音乐作品由各自的权利人决定使用条件。
 
 VST 是 Steinberg Media Technologies GmbH 的注册商标。

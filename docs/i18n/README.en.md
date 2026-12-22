@@ -2,21 +2,31 @@
 
 [简体中文](../../README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-Jade Dizi models a Chinese transverse bamboo flute. It synthesizes the air jet, vibrating membrane (*dimo*) and bore in real time. Each instance plays one melodic line. Choose from **25 flute keys, 12 sounds and 24 techniques**.
+Jade Dizi models a Chinese transverse bamboo flute. It synthesizes the air jet, vibrating membrane (*dimo*) and bore in real time. Each instance plays one melodic line. Choose from **25 flute keys, 12 sounds and 24 techniques**. Built-in previews use isolated notes and techniques. No songs, scores, samples or recordings are included.
 
-Use the standalone app, AUv2 or VST® 3 on macOS. The C++17 engine and offline stereo renderer also build on Linux. The project includes isolated notes and technique tests. It ships without songs, scores, sample libraries or recordings.
+## Download 1.1.0
+
+| System | Download | Included |
+|---|---|---|
+| macOS 12 or later, Apple silicon and Intel | [PKG installer](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.pkg) · [Manual DMG](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-macOS.dmg) | Standalone, AUv2 and VST® 3. Developer ID signed and Apple notarized. |
+| Windows 10 / 11 x64 | [Portable ZIP](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/JadeDizi-1.1.0-Windows-x64.zip) | Standalone and VST3. Unsigned. |
+
+[Latest release](https://github.com/lipd/JadeDizi/releases/latest) · [SHA-256 checksums](https://github.com/lipd/JadeDizi/releases/download/v1.1.0/SHA256SUMS) · [Mac guide](../Mac.md) · [Windows guide](../Windows.md)
+
+**Upgrading from 1.0.0** Save your project and quit the host. Both versions use the same plug-in IDs. Back up old bundles outside all scan paths. Keep one copy per format across system and user folders. Renaming a bundle leaves its ID unchanged. Rescan and check sounds and automation in a copy of your project.
+
+- **Mac** Use the PKG for a system-wide installation with administrator access. It upgrades older copies in standard system locations. If it detects a plug-in in your user folder, it disables that option. Move the user copy outside scan paths and reopen the PKG. For manual installation, use the DMG instead. Move old copies out first, then copy the complete bundles. You can place plug-ins in your user folder.
+- **Windows** Tested on Windows 11 x64. Windows 10 x64 is a compatibility target and remains untested. Verify the ZIP checksum and keep system security checks enabled. Extract all files into a new folder and open `Jade Dizi.exe`. For VST3, copy the entire `Jade Dizi.vst3` folder to `C:\Program Files\Common Files\VST3` and rescan. Virtual audio tests cannot verify latency or continuous playback on physical hardware.
+
+**Back up presets** The PKG manages the system folder `/Library/Application Support/Jade Dizi/Factory Presets/`. If you edited factory presets there, save your versions in `~/Library/Audio/Presets/Jade/Jade Dizi/` before upgrading or reinstalling. The installer can replace files with the same names.
+
+Press Space in the app to play a note. On Mac, choose Play → Output. On Windows, choose audio output and MIDI input below the keyboard. Press Ctrl+O to open MIDI, Ctrl+P to play or stop, Ctrl+R to record, Ctrl+E to save MIDI and Ctrl+S to export WAV. Save each take before quitting.
 
 ![Jade Dizi instrument panel in English](../images/Panel-en.png)
 
 ## Play on a Mac
 
-[Download for macOS](https://github.com/lipd/JadeDizi/releases/latest) · [Installation and quick start](../Mac.md)
-
-Extract the ZIP, open `Jade Dizi.app` and press Space to play a note. The ZIP includes AU and VST3 plug-ins. This build uses ad hoc signing and has no Apple notarization.
-
-### Build from source
-
-Use macOS 12 or later. With Xcode Command Line Tools and GNU Make installed, run `make -j2 mac` in the project folder. Open `Build/Jade Dizi.app`. The same folder contains universal AU and VST3 bundles for Apple silicon and Intel. The build signs them locally and leaves installation to you.
+To build from source, install Xcode Command Line Tools and GNU Make. Run `make -j2 mac` in the project folder. Open `Build/Jade Dizi.app`. The same folder contains universal AU and VST3 bundles for Apple silicon and Intel. The build signs them locally and leaves installation to you.
 
 **Language** — Click the globe near the top left of the panel. Choose a language or use the system preference. The app remembers your choice. In a plug-in it applies to the open editor. Changing language preserves the sound, MIDI settings and playback. DAW automation names stay in English.
 
@@ -94,10 +104,10 @@ The first command makes a single-note MIDI file and a dry WAV in `Build/Tones/`.
 
 ## More information
 
-[Release notes](../../CHANGELOG.md) · [MIDI reference (Chinese)](../MIDI.md) · [C++ and acoustics (Chinese)](../Engine.md) · [Tests and compatibility (Chinese)](../../CONTRIBUTING.md)
+[Release notes](../../CHANGELOG.md) · [MIDI reference (Chinese)](../MIDI.md) · [C++ and acoustics (Chinese)](../Engine.md) · [Tests and compatibility (Chinese)](../../CONTRIBUTING.md) · [Linux command-line renderer](../Linux.md)
 
 ## License
 
-The original code, presets, tests and documentation use the [MIT](../../LICENSE) License. Include the copyright and permission notices in all copies or substantial portions of the software. The [third-party notices](../../THIRD_PARTY_NOTICES.md) cover the VST3 interfaces. Rights in imported MIDI files and music remain with their respective owners.
+The original code, presets, tests and documentation use the [MIT](../../LICENSE) License. Include the copyright and permission notices in all copies or substantial portions of the software. The [third-party notices](../../THIRD_PARTY_NOTICES.md) cover the VST3 interfaces and runtime libraries. Rights in imported MIDI files and music remain with their respective owners.
 
 VST is a registered trademark of Steinberg Media Technologies GmbH.

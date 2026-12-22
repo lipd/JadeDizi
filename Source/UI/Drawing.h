@@ -1,13 +1,10 @@
 #pragma once
 #import <Cocoa/Cocoa.h>
 #include <algorithm>
-#include <cmath>
+#include "PanelModel.h"
 
 // Shared by the flipped instrument view and the standalone transport.
 namespace jade::ui {
-constexpr int bg = 0x101719, surface = 0x192426, elevated = 0x223335, hover = 0x293f40;
-constexpr int ink = 0xeff3ed, muted = 0xa2b5b3, stroke = 0x304043, edge = 0x415657;
-constexpr int jadeGreen = 0x88dfbf, gold = 0xedc38b, coral = 0xf19b82;
 inline NSColor* rgb(int c, CGFloat alpha = 1) {
     return [NSColor colorWithSRGBRed:((c >> 16) & 255) / 255.
                                green:((c >> 8) & 255) / 255.

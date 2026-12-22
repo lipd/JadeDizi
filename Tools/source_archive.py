@@ -28,6 +28,8 @@ TYPES = {
 }
 # Reviewed artwork and plug-in states. Keep earlier digests when replacing an asset.
 ASSETS = {
+    # 128 px artwork rendered by the project's Tools/icon.mm.
+    "Resources/JadeIcon.png": {"346f8b5c804da2f571a5b4f4ba4f28d25308127b1e3eb96291909bb4172a14e1"},
     "Presets/AU/11 温暖悠扬 · 干声.aupreset": {"4172f25ba71ed320e5803e53ed0b57cd6bf9b0fd317aae1d6d63489c36dbdf02"},
     "Presets/AU/11 温暖悠扬.aupreset": {"5c82102799a9bd49aa036c34cf524ea49d7c25c9dbb6a210343c3e17ca2d80bf"},
     "Presets/AU/12 穿透力强 · 干声.aupreset": {"7abe95cee01449025bcea860e1c37a6ffcef5284cfa9e96475a09552edadb0a0"},

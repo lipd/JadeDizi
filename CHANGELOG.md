@@ -1,5 +1,29 @@
 # 竹影 · Jade Dizi
 
+## 1.1.0
+
+### 简体中文
+
+- 新增 Windows 10 / 11 x64 独立版和 VST3。独立版可选择音频输出和 MIDI 输入，录制或导入 MIDI，导出 24 位立体声 WAV。
+- Mac 独立版新增「演奏 → 输出」。macOS 12 及以上版本可选 PKG 安装或 DMG 手动复制。两者均为已签名、经 Apple 公证的双架构版本。
+- 沿用 1.0.0 的音源参数、预设和插件标识。升级时每种格式只保留一份，再用工程副本检查音色和自动化。
+- 新增 Linux x86_64 和 aarch64 静态命令行渲染器构建脚本。
+
+### English
+
+- Added a standalone app and VST3 for Windows 10 / 11 x64. Select an audio output and MIDI input, record or import MIDI, and export 24-bit stereo WAV files.
+- Added Play → Output on Mac. Choose the PKG installer or the manual DMG for macOS 12 or later. Both universal packages carry Developer ID signatures and Apple notarization.
+- Kept the parameters, presets and plug-in IDs from 1.0.0. Keep one copy per format and check sounds and automation in a copy of your project.
+- Added a build script for static Linux command-line renderers on x86_64 and aarch64.
+
+### 日本語
+
+Windows x64 向けの単体アプリと VST3 を追加しました。Mac では出力機器を選べます。PKG と DMG は署名・公証済みです。1.0.0 と同じプラグイン ID を使うため、各形式を 1 つだけ残してください。
+
+### 한국어
+
+Windows x64용 독립 실행 앱과 VST3를 추가했습니다. Mac에서는 출력 장치를 선택할 수 있습니다. PKG와 DMG는 서명과 공증을 받았습니다. 1.0.0과 플러그인 ID가 같으므로 형식마다 하나만 남기세요.
+
 ## 1.0.0
 
 ### 简体中文

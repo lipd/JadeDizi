@@ -18,7 +18,7 @@ namespace jade::vst {
 using namespace Steinberg;
 using namespace Steinberg::Vst;
 DECLARE_UID(kProcessor, 0xEFAFFFA1, 0xBA2950AD, 0xA016043A, 0x0C4E2FFC)
-inline constexpr char kName[] = "Jade Dizi", kVendor[] = "Jade", kVersion[] = "1.0.0";
+inline constexpr char kName[] = "Jade Dizi", kVendor[] = "Jade", kVersion[] = "1.1.0";
 inline constexpr ParamID program = 100, bypass = 101, midiBase = 1000;
 inline constexpr ProgramListID patches = 0;
 inline constexpr int controllers[] = {

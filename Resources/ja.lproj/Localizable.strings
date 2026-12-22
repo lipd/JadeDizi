@@ -292,3 +292,11 @@
 "没有可用的 MIDI 事件。" = "使用できる MIDI イベントがありません。";
 "MIDI 事件的时间无效或没有按时间排序。" = "MIDI イベントの時刻が無効か、時刻順に並んでいません。";
 "MIDI 事件数据无效。" = "MIDI イベントのデータが無効です。";
+
+/* Device selection and Windows studio */
+"device.default" = "システム既定";
+"win.unsaved" = "MIDI で保存していない録音があります。破棄して終了しますか？";
+"win.off" = "未接続";
+"win.input" = "MIDI 入力";
+"win.saved" = "書き出し完了";
+"win.preview" = "試奏";

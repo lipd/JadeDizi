@@ -30,4 +30,25 @@ jobs:
         with:
           persist-credentials: false
       - run: make -j3 test test-cli test-mac
-      - run: make package-mac
+      - run: make test-surface package-mac
+
+  windows:
+    name: Windows x64 standalone and VST3
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Build, load the packaged module and run the native host
+        shell: pwsh
+        run: |
+          $tools = Join-Path $env:RUNNER_TEMP 'jade-zig'
+          $pin = 'ziglang==0.14.1 --hash=sha256:e4f7e089a44d5ce34181853a90cdb8456e63c6640f5d44b844a117055326c375'
+          $pin | Set-Content -Encoding ascii zig-pin.txt
+          python -m pip install --require-hashes --only-binary=:all: --no-deps --target $tools -r zig-pin.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:ZIG = Join-Path $tools 'ziglang/zig.exe'
+          python -B Tools/windows.py --package --test

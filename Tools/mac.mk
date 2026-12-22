@@ -3,7 +3,7 @@ MAC := $(BUILD)/mac
 MAC_HEADERS := $(wildcard Source/*/*.h) Tools/mac.mk
 MAC_FLAGS := -ISource/AU -ISource/UI -ISource/VST3 -ISource/Standalone -ITests -IThirdParty/VST3
 UNIVERSAL = $(COMPILE) $(MAC_FLAGS) -DNDEBUG -mmacosx-version-min=12.0 -arch arm64 -arch x86_64
-APP_LIBS := -framework CoreMIDI -framework AudioToolbox -framework AudioUnit -framework UniformTypeIdentifiers -framework Cocoa
+APP_LIBS := -framework CoreAudio -framework CoreMIDI -framework AudioToolbox -framework AudioUnit -framework UniformTypeIdentifiers -framework Cocoa
 AU_LIBS := -framework AudioToolbox -framework CoreFoundation -framework AudioUnit -framework Cocoa
 VST_EXPORTS := -Wl,-exported_symbol,_GetPluginFactory -Wl,-exported_symbol,_bundleEntry -Wl,-exported_symbol,_bundleExit
 AU_PATH = $(CURDIR)/Build/Jade Dizi.component/Contents/MacOS/JadeDizi
@@ -64,7 +64,7 @@ $(BUILD)/test-AU: Tests/AUTests.cpp Tests/TonePlayback.h Tests/ToneFixtures.h $(
 $(BUILD)/test-AUView: Tests/AUViewTests.mm Tests/LanguageChecks.h $(MAC_HEADERS) | $(BUILD)
 	$(HOST) -fobjc-arc $< $(AU_LIBS) -o $@
 
-$(BUILD)/test-VST3: Tests/VstTests.mm Tests/LanguageChecks.h Tests/TonePlayback.h Tests/ToneFixtures.h $(CORE) $(MAC_HEADERS)
+$(BUILD)/test-VST3: Tests/VstTests.mm Tests/VstHost.h Tests/LanguageChecks.h Tests/TonePlayback.h Tests/ToneFixtures.h $(CORE) $(MAC_HEADERS)
 	$(HOST) -fobjc-arc $< $(CORE) -framework Cocoa -o $@
 
 test-mac: mac tones pipes $(BUILD)/test-Live $(BUILD)/test-AU $(BUILD)/test-VST3
@@ -86,3 +86,16 @@ test-ui: mac studio-tests $(BUILD)/test-AUView $(BUILD)/test-VST3
 	$(BUILD)/test-AUView "$(AU_PATH)"
 	$(BUILD)/test-VST3 "$(VST_PATH)" view "$(CURDIR)/Build/VST3.png"
 	"$(STUDIO_TEST)" --test "$(CURDIR)/Build/Studio.png"
+
+.PHONY: test-surface
+test-surface: $(CORE) | $(BUILD)
+	$(PYTHON) -B Tools/windows.py --catalog-only
+	$(HOST) -IBuild/windows -fobjc-arc Tests/SurfaceTests.mm $(CORE) -framework Cocoa -o Build/test-surface
+	Build/test-surface
+
+.PHONY: test-migration
+test-migration: mac $(CORE)
+	@test -n "$(OLD_PACK)" || (echo 'Set OLD_PACK to the extracted v1.0.0 folder'; exit 2)
+	$(HOST) -fobjc-arc Tests/MigrationTests.mm $(CORE) $(AU_LIBS) -o Build/test-migration
+	Build/test-migration save "$(OLD_PACK)"
+	Build/test-migration restore "$(CURDIR)/Build"

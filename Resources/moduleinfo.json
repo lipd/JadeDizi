@@ -1,6 +1,6 @@
 {
   "Name": "Jade Dizi",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Factory Info": {
     "Vendor": "Jade",
     "URL": "",
@@ -17,7 +17,7 @@
       "Category": "Audio Module Class",
       "Name": "Jade Dizi",
       "Vendor": "Jade",
-      "Version": "1.0.0",
+      "Version": "1.1.0",
       "SDKVersion": "VST 3.8.1",
       "Sub Categories": [
         "Instrument",

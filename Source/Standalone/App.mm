@@ -102,6 +102,12 @@ void menuItem(NSMenu* m, NSString* name, SEL action, NSString* key, id target) {
                  self);
         play.itemArray.lastObject.tag = i;
     }
+    [play addItem:NSMenuItem.separatorItem];
+    auto output = [play addItemWithTitle:[self tr:@"output"] action:nil keyEquivalent:@""];
+    _outputs = [[NSMenu alloc] initWithTitle:output.title];
+    _outputs.autoenablesItems = NO;
+    _outputs.delegate = self;
+    output.submenu = _outputs;
     NSMenu* help = submenu([self tr:@"menu.help"]);
     menuItem(help, [self tr:@"menu.guide"], @selector(guide:), @"?", self);
     [help addItem:NSMenuItem.separatorItem];
@@ -229,7 +235,61 @@ void menuItem(NSMenu* m, NSString* name, SEL action, NSString* key, id target) {
                                       }];
     [[NSRunLoop mainRunLoop] addTimer:_timer forMode:NSRunLoopCommonModes];
 }
+- (void)chooseOutput:(NSMenuItem*)item {
+    if (_recording || _finishing)
+        return;
+    const auto next = AudioDeviceID(item.tag);
+    [_panel releaseKeys];
+    _live->closeOutput();
+    _live->start(nullptr);
+    _live->disconnect();
+    _base = 0;
+    OSStatus status = _live->open(false, next);
+    if (status == noErr) {
+        _device = next;
+        _ready = YES;
+    } else {
+        _ready = _live->open(false, _device) == noErr;
+        if (!_ready)
+            _live->closeOutput();
+        message(_window, [self tr:@"io.output"],
+                [NSString stringWithFormat:[self tr:@"io.coreAudio"], int(status)]);
+    }
+}
 - (void)menuNeedsUpdate:(NSMenu*)menu {
+    if (menu == _outputs) {
+        [menu removeAllItems];
+        auto add = ^(NSString* name, AudioDeviceID device) {
+            menuItem(menu, name, @selector(chooseOutput:), @"", self);
+            NSMenuItem* entry = menu.itemArray.lastObject;
+            entry.tag = device;
+            entry.state = _ready && device == _device ? NSControlStateValueOn : NSControlStateValueOff;
+            entry.enabled = !_recording && !_finishing;
+        };
+        add([self tr:@"device.default"], kAudioObjectUnknown);
+        AudioObjectPropertyAddress all{kAudioHardwarePropertyDevices, kAudioObjectPropertyScopeGlobal,
+                                       kAudioObjectPropertyElementMain};
+        AudioObjectPropertyAddress streams{kAudioDevicePropertyStreams, kAudioDevicePropertyScopeOutput,
+                                           kAudioObjectPropertyElementMain};
+        AudioObjectPropertyAddress title{kAudioObjectPropertyName, kAudioObjectPropertyScopeGlobal,
+                                         kAudioObjectPropertyElementMain};
+        UInt32 bytes = 0;
+        if (AudioObjectGetPropertyDataSize(kAudioObjectSystemObject, &all, 0, nullptr, &bytes) || !bytes)
+            return;
+        std::vector<AudioDeviceID> devices(bytes / sizeof(AudioDeviceID));
+        if (AudioObjectGetPropertyData(kAudioObjectSystemObject, &all, 0, nullptr, &bytes, devices.data()))
+            return;
+        for (auto device : devices) {
+            UInt32 count = 0;
+            if (!device || AudioObjectGetPropertyDataSize(device, &streams, 0, nullptr, &count) || !count)
+                continue;
+            CFStringRef value = nullptr;
+            UInt32 length = sizeof(value);
+            if (!AudioObjectGetPropertyData(device, &title, 0, nullptr, &length, &value) && value)
+                add(CFBridgingRelease(value), device);
+        }
+        return;
+    }
     if (menu != _source.menu)
         return;
     [menu removeAllItems];
